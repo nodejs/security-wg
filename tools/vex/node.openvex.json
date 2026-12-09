@@ -1,9 +1,9 @@
 {
   "@context": "https://openvex.dev/ns/v0.2.0",
-  "@id": "https://openvex.dev/docs/public/vex-a78f596c9a66b1cc60c04f5c1c5d4bbf1dc78436e5247acb682b004f75c1a291",
+  "@id": "https://openvex.dev/docs/public/vex-0a107f64ccba13bdb8e32b64dc99be6d0bcd0c469c48c098869b8bf6d7647aab",
   "author": "Node.js Security WG",
   "role": "Project",
-  "timestamp": "2026-12-09T13:44:29.588437638Z",
+  "timestamp": "2026-12-09T13:46:43.2745913Z",
   "version": 1,
   "statements": [
     {
