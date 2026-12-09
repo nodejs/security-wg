@@ -1,0 +1,14 @@
+{
+  "cve": [
+    "CVE-2026-143941"
+  ],
+  "vulnerable": "22.x || 24.x || 26.x",
+  "patched": "^22.24.0 || ^24.24.0 || ^26.15.0",
+  "ref": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+  "description": "HTTP/2: use-after-free of an in-flight file read when a `respondWithFD()` stream is reset (remote crash)",
+  "overview": "A use-after-free in Node.js HTTP/2 file responses lets a remote, unauthenticated client crash a server that uses `stream.respondWithFD()`. `FileHandle::ReadStart()` hands the in-flight read to the libuv thread pool, but the read only refers to its `FileHandle` through a raw pointer, and the `FileHandle` is a weak object kept alive by its JavaScript wrapper. When the client resets the stream with `RST_STREAM` while that read is still pending, the JavaScript object becomes unreachable and the `FileHandle` is garbage collected, freeing the `uv_fs_t` request that libuv still holds. When the read completes, libuv dereferences the freed request and the process terminates with a segmentation fault. The attack works over TLS and cleartext HTTP/2 with default settings. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+  "affectedEnvironments": [
+    "all"
+  ],
+  "severity": "high"
+}

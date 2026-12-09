@@ -1,0 +1,14 @@
+{
+  "cve": [
+    "CVE-2026-143936"
+  ],
+  "vulnerable": "24.x || 26.x",
+  "patched": "^24.24.0 || ^26.15.0",
+  "ref": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+  "description": "Http2Session OnStreamAfterWrite, Pull-Mode & ReadStart maxSessionMemory Bypasses",
+  "overview": "An incomplete fix for CVE-2026-123868 in Node.js HTTP/2 session memory accounting lets a remote peer make a single session retain far more inbound data than `maxSessionMemory` allows. `Http2Session::OnStreamAfterWrite` restarts reading from the socket after any completed write, such as the acknowledgement of a `PING` frame, without checking the inbound data already queued against the `maxSessionMemory` budget, which undoes the backpressure added by the original fix. In addition, `DATA` chunks handed to a stream, or to the compatibility request, that is in reading mode but whose application does not consume them were not charged to the budget at all. A remote, unauthenticated client can send many small `DATA` frames on streams the application does not drain and force `http2.createServer()` and `http2.createSecureServer()` servers to buffer one Buffer view per frame until the process exhausts its memory. This vulnerability affects Node.js 26.x and 24.x.",
+  "affectedEnvironments": [
+    "all"
+  ],
+  "severity": "medium"
+}

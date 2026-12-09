@@ -1,0 +1,14 @@
+{
+  "cve": [
+    "CVE-2026-143948"
+  ],
+  "vulnerable": "22.x || 24.x || 26.x",
+  "patched": "^22.24.0 || ^24.24.0 || ^26.15.0",
+  "ref": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+  "description": "crypto: PEM public key with Proc-Type/DEK-Info headers makes OpenSSL read a pass phrase from stdin/TTY, blocking the event loop",
+  "overview": "A denial of service in Node.js crypto lets a remote attacker block the event loop by supplying a PEM public key that carries `Proc-Type: 4,ENCRYPTED` and `DEK-Info` headers. When parsing `PUBLIC KEY`, `RSA PUBLIC KEY` and `CERTIFICATE` PEM data, `TryParsePublicKeyInner()` in `deps/ncrypto` passed no password callback to OpenSSL, so OpenSSL fell back to `PEM_def_callback()`, which prints a pass phrase prompt and synchronously reads from the terminal or stdin. Applications that pass untrusted key material to `crypto.createPublicKey()`, `crypto.verify()`, `Verify#verify()`, `crypto.publicEncrypt()`, `crypto.publicDecrypt()` or `crypto.encapsulate()` hang as soon as such a key is parsed whenever stdin is an idle pipe, which is the `child_process.spawn()` default, or a terminal or console is attached, and `try/catch` does not help because the read never returns. A single small request is enough to make the whole process unresponsive. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+  "affectedEnvironments": [
+    "all"
+  ],
+  "severity": "high"
+}

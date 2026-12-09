@@ -1,0 +1,14 @@
+{
+  "cve": [
+    "CVE-2026-144283"
+  ],
+  "vulnerable": "22.x || 24.x || 26.x",
+  "patched": "^22.24.0 || ^24.24.0 || ^26.15.0",
+  "ref": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+  "description": "An `https` or `http2` server that refuses a client with `socket.destroy()` in a `'secureConnection'` listener still runs that client's request handler",
+  "overview": "An authorization bypass in Node.js HTTPS and HTTP/2 servers lets a client that the application refuses during the TLS handshake still have its requests processed. The server's own `'secureConnection'` listener attaches the HTTP parser or the HTTP/2 session to the TLS socket before listeners added by the application run, and `socket.destroy()` only closes the native handle later, so requests that arrive in the same read as the end of the handshake are still parsed and delivered to the `'request'` or `'stream'` handler, request bodies included. An application that rejects unauthorized clients by calling `socket.destroy()` in a `'secureConnection'` listener, for example when `rejectUnauthorized` is false or to refuse a client certificate by name, therefore runs request handlers for clients it intended to block. The same missing check lets a request pipelined in the same read run after a request handler destroys the socket. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+  "affectedEnvironments": [
+    "all"
+  ],
+  "severity": "medium"
+}

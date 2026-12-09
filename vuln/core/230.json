@@ -1,0 +1,14 @@
+{
+  "cve": [
+    "CVE-2026-144276"
+  ],
+  "vulnerable": "22.x || 24.x || 26.x",
+  "patched": "^22.24.0 || ^24.24.0 || ^26.15.0",
+  "ref": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+  "description": "Incomplete fix for CVE-2026-58040: the per-request checkServerIdentity reuse exemption is skipped for http.request() with an https.Agent",
+  "overview": "An incomplete fix for CVE-2026-58040 in Node.js HTTPS lets a server certificate that fails a per-request `checkServerIdentity` callback be accepted when the request is made through `http.request()` with an explicit `https.Agent`. The fix for CVE-2026-58040 marks requests that carry their own `checkServerIdentity` so that the agent does not hand them a reused socket or resume a cached TLS session, but the mark was only set inside `https.request()`, so a request created with `http.request({ protocol: 'https:', agent, checkServerIdentity })` reached the same agent unmarked. Such a request could be served on a kept-alive socket or a resumed session established by an earlier request without the check, and the callback was never run. An attacker able to intercept the connection with a certificate that chains to a trusted CA but fails the application's pin can therefore read responses intended for the pinned server. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+  "affectedEnvironments": [
+    "all"
+  ],
+  "severity": "medium"
+}
