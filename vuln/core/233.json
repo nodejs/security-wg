@@ -1,0 +1,14 @@
+{
+  "cve": [
+    "CVE-2026-123873"
+  ],
+  "vulnerable": "22.x || 24.x || 26.x",
+  "patched": "^22.24.0 || ^24.24.0 || ^26.15.0",
+  "ref": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+  "description": "Permission Model Bypass: `v8.setHeapSnapshotNearHeapLimit()` Writes Heap Snapshots Outside `--allow-fs-write`",
+  "overview": "A Permission Model bypass in Node.js lets code write a heap snapshot outside the directories granted by `--allow-fs-write`. `v8.setHeapSnapshotNearHeapLimit()` registers a callback that writes a `.heapsnapshot` file into `--diagnostic-dir`, or the current working directory by default, when the V8 heap approaches its limit. The destination is resolved only when the callback fires, and `Environment::HeapSnapshotNearHeapLimitCallback()` wrote the file without checking it against the filesystem write grants, so a permission check done when the callback was registered no longer applied if the destination changed afterwards, for example after `process.chdir()`. Code running under the Permission Model can therefore make Node.js write a snapshot of the complete JavaScript heap, including any secrets held in memory, to a location it was not granted write access to. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+  "affectedEnvironments": [
+    "all"
+  ],
+  "severity": "low"
+}

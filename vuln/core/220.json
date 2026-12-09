@@ -1,0 +1,14 @@
+{
+  "cve": [
+    "CVE-2026-143884"
+  ],
+  "vulnerable": "22.x || 24.x || 26.x",
+  "patched": "^22.24.0 || ^24.24.0 || ^26.15.0",
+  "ref": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+  "description": "`Http2Session::HasStreamsAbandonedByNghttp2` Session Hang & Error Bypasses",
+  "overview": "An incomplete fix for CVE-2026-123865 in Node.js HTTP/2 session handling lets a remote peer keep sessions and their sockets open indefinitely, leading to resource exhaustion. After a `GOAWAY` has been sent through `session.goaway()`, `session.close()` or a graceful close started by a peer `GOAWAY`, or while a stream that the peer reset is still held by the application, `nghttp2` can terminate the session on its own when the peer then commits a protocol error. `Http2Session::HasStreamsAbandonedByNghttp2()` does not detect this case, so the error is never reported and Node.js stops reading from the socket, which means the peer closing the TCP connection is never noticed either. A remote, unauthenticated attacker can repeat this against `http2.createServer()` servers, and a malicious server can do the same to `http2.connect()` clients, leaking one session, its streams and its socket per connection until memory or file descriptors are exhausted. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+  "affectedEnvironments": [
+    "all"
+  ],
+  "severity": "medium"
+}

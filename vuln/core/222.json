@@ -1,0 +1,14 @@
+{
+  "cve": [
+    "CVE-2026-144275"
+  ],
+  "vulnerable": "22.x || 24.x || 26.x",
+  "patched": "^22.24.0 || ^24.24.0 || ^26.15.0",
+  "ref": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+  "description": "Potential Incomplete Remediation of CVE-2026-123871: Proxy Credential Disclosure in ERR_PROXY_INVALID_CONFIG",
+  "overview": "An incomplete fix for CVE-2026-123871 in Node.js proxy support lets proxy credentials reach error messages when the proxy URL cannot be parsed. The fallback in `redactProxyUrl()` only removed credentials found between a literal `//` and an `@` with no `/` in between, so an unencoded `/`, `\\`, `?` or `#` or a line break in the credentials, an `http:/` or `http:\\\\` separator, or a missing scheme left the username and password, in full or in part, in `ERR_PROXY_INVALID_CONFIG` messages, and `ProxyConfig.href` was not always redacted in `ERR_PROXY_TUNNEL` messages. With `NODE_USE_ENV_PROXY`, a proxy URL that only the fetch dispatcher rejects also printed the raw value on stderr before user code runs. The proxy URL comes from the environment or the application, but these messages reach a much wider audience, such as stderr, container logs and log aggregation services. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+  "affectedEnvironments": [
+    "all"
+  ],
+  "severity": "medium"
+}

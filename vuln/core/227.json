@@ -1,0 +1,14 @@
+{
+  "cve": [
+    "CVE-2026-143942"
+  ],
+  "vulnerable": "22.x || 24.x || 26.x",
+  "patched": "^22.24.0 || ^24.24.0 || ^26.15.0",
+  "ref": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+  "description": "TLS clients who renegotiate to switch their client certificate leave `authorized: true` even if unauthorized",
+  "overview": "A client certificate validation flaw in Node.js TLS lets a client keep `socket.authorized` set to true after switching to an untrusted certificate. `onServerSocketSecure()` in `lib/internal/tls/wrap.js` runs for every server handshake, including TLS 1.2 renegotiation, and sets `authorized` to true when the client certificate is valid, but never resets it to false when a later certificate fails verification. On a server configured with `requestCert`, a `ca` and `rejectUnauthorized` set to false, which checks `authorized` together with the certificate identity to authenticate users, a client that first connects with any certificate issued by the trusted CA can renegotiate with a certificate for any other identity, issued by an untrusted CA, and still be reported as `authorized`, impersonating that user. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+  "affectedEnvironments": [
+    "all"
+  ],
+  "severity": "high"
+}

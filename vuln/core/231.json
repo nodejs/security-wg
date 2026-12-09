@@ -1,0 +1,14 @@
+{
+  "cve": [
+    "CVE-2026-144277"
+  ],
+  "vulnerable": "22.x || 24.x || 26.x",
+  "patched": "^22.24.0 || ^24.24.0 || ^26.15.0",
+  "ref": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+  "description": "TLS session wrap binds claimed servername after CSI failure; secure resume skips hostname verification",
+  "overview": "An incomplete fix for CVE-2026-48934 in Node.js TLS lets a client skip hostname verification by resuming a session that was obtained from a connection whose server identity check failed. When a client connects with `rejectUnauthorized` set to false and the server certificate does not match the requested `servername`, the connection still completes and the resulting session is bound to the claimed `servername`. If the application later passes that session to `tls.connect()` with `rejectUnauthorized` set to true and the same `servername`, the handshake is resumed, `checkServerIdentity` is not run again because the session is reused, and the socket is reported as authorized for a peer that never proved that identity. An attacker that can present a certificate from a trusted CA for a different name to the first connection can then be accepted as the intended server on the later verified connection, and read the data the client sends. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+  "affectedEnvironments": [
+    "all"
+  ],
+  "severity": "medium"
+}
