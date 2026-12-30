@@ -12,8 +12,6 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "@pkgjs/nv": "^0.2.1",
-    "joi": "^17.13.3",
-    "semver": "^7.3.8"
+    "joi": "^17.13.3"
   }
 }
